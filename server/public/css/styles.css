@@ -1,4 +1,4 @@
-﻿/* ============================================================
+/* ============================================================
    Bruno Souza — Sistema de Gestao
    Design system + layout responsivo (desktop e mobile)
    ============================================================ */
@@ -411,5 +411,10 @@ body:has(#app) .modal-head,body:has(#app) .modal-foot{border-color:var(--line)}
 .login-card .btn.gold{background:#151614;color:#f2eee6;border-radius:2px;padding:13px}
 .login-card hr{border-top-color:#d7d0c4!important}
 .login-card a{color:#89673d}
-@media(max-width:780px){body:has(#app) .topbar{padding:15px 16px}body:has(#app) .content{padding:18px 14px 94px}.login-card{padding:32px 24px 28px}}
+.login-editorial-head{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:26px max(24px,6vw);color:#f2eee6;border-bottom:1px solid rgba(242,238,230,.12)}
+.login-editorial-brand{color:#f2eee6;text-decoration:none;font-family:Oswald,'Arial Narrow',sans-serif;font-size:15px;letter-spacing:.14em}.login-editorial-brand span{display:block;color:#d1ab75;font-family:var(--font);font-size:8px;letter-spacing:.24em;margin-top:3px}
+.login-editorial-head nav{display:flex;gap:24px}.login-editorial-head nav a{color:rgba(242,238,230,.68);font-size:11px;text-decoration:none}.login-editorial-head nav a:hover{color:#fffdfa}
+.login-editorial-mark{position:absolute;right:7%;top:47%;color:rgba(242,238,230,.72);font-family:Oswald,'Arial Narrow',sans-serif;font-size:22px}
+.login-editorial-foot{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;padding:20px max(24px,6vw);border-top:1px solid rgba(242,238,230,.12);color:rgba(242,238,230,.54);font-size:10px;letter-spacing:.04em}.login-editorial-foot strong{color:#d1ab75;font-family:Oswald,'Arial Narrow',sans-serif;font-size:13px;letter-spacing:.13em}
+@media(max-width:780px){body:has(#app) .topbar{padding:15px 16px}body:has(#app) .content{padding:18px 14px 94px}.login-card{padding:32px 24px 28px}.login-editorial-head{padding:18px 20px}.login-editorial-head nav{gap:12px}.login-editorial-mark{display:none}.login-editorial-foot{padding:15px 20px}.login-editorial-foot span:last-child{display:none}}
 

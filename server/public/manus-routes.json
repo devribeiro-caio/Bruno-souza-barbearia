@@ -1,9 +1,10 @@
-﻿{
+{
   "routes": [
     { "path": "/", "title": "Painel Bruno Souza’s" },
     { "path": "/painel", "title": "Painel da equipe" },
     { "path": "/valores", "title": "Valores e serviços" },
-    { "path": "/agendar", "title": "Agendamento online" }
+    { "path": "/agendar", "title": "Agendamento online" },
+    { "path": "/minha-conta", "title": "Minha conta" }
   ]
 }
 
