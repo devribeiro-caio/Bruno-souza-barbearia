@@ -29,6 +29,8 @@
     $$('[data-bind="salon.phone"]').forEach((n) => { n.textContent = b.salon.phone; });
     $$('[data-bind="salon.address"]').forEach((n) => { n.textContent = b.salon.address; });
     $$('[data-bind="salon.instagram"]').forEach((n) => { n.textContent = b.salon.instagram; });
+    const hoursInfo = $('#hoursInfo');
+    if (hoursInfo) hoursInfo.innerHTML = state.hours.map((h) => `${esc(h.label)}: ${h.closed ? 'fechado' : `${h.open}–${h.close}`}`).join('<br>');
     $$('[data-bind="price.min"]').forEach((n) => { n.textContent = brl(b.price_range.min_cents); });
     $$('[data-bind="price.max"]').forEach((n) => { n.textContent = brl(b.price_range.max_cents); });
     $$('[data-bind="salon.whatsappLink"]').forEach((n) => { n.href = 'https://wa.me/' + String(b.salon.whatsapp || '').replace(/\D/g, ''); });

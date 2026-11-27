@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#11100f">
 <title>Bruno Souza — Painel</title>
-<meta name="description" content="Sistema de gestao da Bruno Souza Barbearia Bruno Souza: agenda, valores de cortes e procedimentos quimicos, clientes e relatorios.">
+<meta name="description" content="Painel administrativo da Bruno Souza Barbearia.">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/img/favicon-32.png">
 <link rel="apple-touch-icon" href="/img/icon-192.png">
@@ -18,13 +18,13 @@
   <form class="login-card" id="loginForm" autocomplete="on">
     <div class="brand" style="padding:0 0 18px">
       <img class="brand-logo" src="/img/logo-bruno-souza.jpeg" alt="Bruno Souza Barbearia">
-      <div class="brand-txt"><b>BRUNO SOUZA BARBEARIA</b><span>Sistema de Gestao</span></div>
+      <div class="brand-txt"><b>BRUNO SOUZA BARBEARIA</b></div>
     </div>
     <h2 style="font-size:19px">Entrar no painel</h2>
     <p class="muted tiny" style="margin-bottom:18px">Agenda, valores, clientes e relatorios da barbearia.</p>
     <div class="field">
       <label for="email">E-mail</label>
-      <input class="input" id="email" type="email" required autocomplete="username" placeholder="E-mail da equipe">
+      <input class="input" id="email" type="email" required autocomplete="username" placeholder="Seu e-mail">
     </div>
     <div class="field">
       <label for="pass">Senha</label>
@@ -37,7 +37,7 @@
       <span class="muted">Cliente? <a href="/agendar">Agendar online</a></span>
       <a href="/valores">Ver valores</a>
     </div>
-    <div class="hint" style="margin-top:14px">Acesso exclusivo da equipe. O administrador inicial é configurado em ambiente seguro.</div>
+    <div class="hint" style="margin-top:14px">Acesso administrativo protegido da barbearia.</div>
   </form>
 </div>
 
@@ -147,20 +147,6 @@
         <div id="repArea"></div>
       </section>
 
-      <!-- EQUIPE -->
-      <section class="view" id="view-equipe" hidden>
-        <div class="card-head">
-          <h3>Equipe</h3>
-          <div class="spacer"></div>
-          <button class="btn gold" id="newStaffBtn">+ Profissional</button>
-        </div>
-        <div id="staffArea"></div>
-        <div class="card">
-          <h3>Horário de funcionamento do salão</h3>
-          <div id="hoursArea"></div>
-        </div>
-      </section>
-
       <!-- CONFIGURAÇÕES -->
       <section class="view" id="view-config" hidden>
         <div class="grid g2">
@@ -172,6 +158,10 @@
             <h3>Regras de agendamento</h3>
             <form id="rulesForm"></form>
           </div>
+        </div>
+        <div class="card">
+          <h3>Horário de funcionamento</h3>
+          <div id="hoursArea"></div>
         </div>
         <div class="card">
           <h3>Pix manual</h3>

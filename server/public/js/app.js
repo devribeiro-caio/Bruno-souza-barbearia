@@ -115,7 +115,6 @@
     { id: 'servicos', label: 'Valores', icon: '✂️', perm: () => true },
     { id: 'clientes', label: 'Clientes', icon: '👤', perm: () => ['admin', 'gerente', 'barbeiro', 'recepcionista'].includes(S.user?.role) },
     { id: 'relatorios', label: 'Relatórios', icon: '📊', perm: () => ['admin', 'gerente'].includes(S.user?.role) },
-    { id: 'equipe', label: 'Equipe', icon: '🧑‍🔧', perm: () => ['admin', 'gerente'].includes(S.user?.role) },
     { id: 'config', label: 'Config', icon: '⚙️', perm: () => ['admin', 'gerente'].includes(S.user?.role) },
   ];
 
@@ -140,7 +139,6 @@
     if (view === 'servicos') renderServices();
     if (view === 'clientes') renderCustomers();
     if (view === 'relatorios') renderReports();
-    if (view === 'equipe') renderStaff();
     if (view === 'config') renderConfig();
   }
 
@@ -1075,7 +1073,8 @@
       <div class="field"><label>Pix Copia e Cola (opcional)</label><textarea class="input" data-pix="copy_paste" maxlength="4096">${esc(pix.copyPaste || '')}</textarea></div>
       <div class="field"><label>Instrução ao cliente (opcional)</label><input class="input" data-pix="instructions" value="${esc(pix.instructions || '')}" maxlength="500"></div>
       <button class="btn gold" type="button" id="savePix">Salvar dados Pix</button>
-      <p class="tiny muted">Somente os dados fornecidos pelo responsável do salão serão exibidos; a equipe confirma o recebimento manualmente.</p>`;
+      <p class="tiny muted">Somente os dados fornecidos pelo responsável do salão serão exibidos; a barbearia confirma o recebimento manualmente.</p>`;
+    renderHours();
     $('#saveSalon').onclick = async () => {
       const salon = {};
       $$('#salonForm [data-salon]').forEach((i) => { salon[i.dataset.salon] = i.value.trim(); });

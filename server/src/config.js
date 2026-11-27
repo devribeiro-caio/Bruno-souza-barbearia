@@ -65,6 +65,7 @@ const config = {
     minAdvanceMin: num(process.env.BOOKING_MIN_ADVANCE, 30),
     maxDaysAhead: num(process.env.BOOKING_MAX_DAYS, 45),
     cancelCutoffHours: num(process.env.BOOKING_CANCEL_CUTOFF, 3),
+    minDurationMin: 90,
     slotMinDefault: 15,
     bufferMin: num(process.env.BOOKING_BUFFER, 0),
   },

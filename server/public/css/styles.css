@@ -72,7 +72,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   font-weight: 800; font-size: 17px; letter-spacing: -.5px;
   box-shadow: 0 4px 14px rgba(200, 120, 77, .30);
 }
-.brand-logo { width:108px; height:48px; object-fit:contain; object-position:center; border-radius:9px; border:1px solid rgba(200,120,77,.4); background:#171312; } .brand-txt b { display: block; font-size: 15px; letter-spacing: .3px; }
+.brand-logo { width:108px; height:48px; object-fit:cover; object-position:center; border-radius:9px; border:0; background:transparent; } .brand-txt b { display: block; font-size: 15px; letter-spacing: .3px; }
 .brand-txt span { display: block; font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 1.4px; }
 
 .nav-btn {
