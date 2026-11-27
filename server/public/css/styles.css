@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    Bruno Souza — Sistema de Gestao
    Design system + layout responsivo (desktop e mobile)
    ============================================================ */
@@ -351,4 +351,65 @@ table.tbl td.num, table.tbl th.num { text-align: right; font-variant-numeric: ta
 
 
 
+
+
+
+/* ============================================================
+   Redesign editorial inspirado no Brutus Cortes
+   Mantém os componentes e a lógica administrativa existentes.
+   ============================================================ */
+:root { --bg:#f2eee6; --bg-2:#ebe6dc; --surface:#fffdfa; --surface-2:#f7f3ec; --surface-3:#ece7dd; --line:#ddd8cf; --line-2:#cfc7ba; --gold:#b78b55; --gold-2:#d1ab75; --gold-dim:rgba(183,139,85,.13); --text:#151614; --muted:#76736b; --muted-2:#918b80; --shadow:0 18px 55px rgba(21,22,20,.10); --font:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; }
+body { font-family:var(--font); background:var(--bg); color:var(--text); }
+body:has(#app){background:var(--bg)}
+body:has(#app) .sidebar{background:#151614;border-right:0;padding:24px 16px 16px}
+body:has(#app) .sidebar .brand{border-bottom:1px solid rgba(242,238,230,.16);margin-bottom:18px;padding:0 8px 22px}
+body:has(#app) .sidebar .brand-txt b{color:#f2eee6;letter-spacing:1.3px;font-size:12px}
+body:has(#app) .sidebar .brand-txt span{color:#a8a398;letter-spacing:2px}
+body:has(#app) .sidebar .brand-logo{width:92px;height:42px;object-fit:cover;border-radius:2px}
+body:has(#app) .nav-btn{border-radius:2px;color:#a8a398;padding:12px;letter-spacing:.2px}
+body:has(#app) .nav-btn:hover{background:rgba(242,238,230,.08);color:#fffdfa}
+body:has(#app) .nav-btn.active{background:var(--gold);color:#151614;box-shadow:none}
+body:has(#app) .nav-btn .ic{filter:grayscale(1);opacity:.75}
+body:has(#app) .nav-foot{border-top-color:rgba(242,238,230,.16)}
+body:has(#app) .who b{color:#fffdfa}
+body:has(#app) .who span,body:has(#app) #apiStatus{color:#a8a398}
+body:has(#app) .main{background:var(--bg)}
+body:has(#app) .topbar{background:rgba(242,238,230,.95);border-bottom:1px solid var(--line);padding:20px 28px}
+body:has(#app) .topbar h1{color:var(--text);font-size:23px;letter-spacing:-.4px}
+body:has(#app) .topbar .sub{color:var(--muted);margin-top:3px}
+body:has(#app) .content{padding:28px;max-width:1600px}
+body:has(#app) .card,body:has(#app) .kpi{background:var(--surface);border:1px solid var(--line);border-radius:2px;box-shadow:none}
+body:has(#app) .kpi{padding:20px}
+body:has(#app) .kpi .lbl,body:has(#app) table.tbl th{color:var(--muted);letter-spacing:1.5px}
+body:has(#app) .kpi .val,body:has(#app) .svc-card .pr,body:has(#app) .pprice{color:#89673d}
+body:has(#app) .btn{border-radius:2px;border-color:var(--line-2);background:transparent;color:var(--text)}
+body:has(#app) .btn:hover{background:var(--surface-2);border-color:var(--gold)}
+body:has(#app) .btn.gold{background:var(--gold);color:#fffdfa;border-color:var(--gold)}
+body:has(#app) .input,body:has(#app) select.input,body:has(#app) textarea.input{background:var(--surface);color:var(--text);border-color:var(--line-2);border-radius:2px}
+body:has(#app) .seg{background:var(--surface-2);border-color:var(--line);border-radius:2px}
+body:has(#app) .seg button.on{background:var(--gold);color:#fffdfa;border-radius:1px}
+body:has(#app) .daychip,body:has(#app) .pro-col,body:has(#app) .svc-card,body:has(#app) .pick,body:has(#app) .slot{background:var(--surface);border-color:var(--line);border-radius:2px}
+body:has(#app) .daychip.on,body:has(#app) .slot.on{background:var(--gold);color:#fffdfa}
+body:has(#app) .pro-head{background:var(--surface-2);border-radius:2px 2px 0 0}
+body:has(#app) .appt{background:#f7f3ec;border-radius:2px;border-color:var(--line);border-left-color:var(--gold)}
+body:has(#app) table.tbl td{border-bottom-color:var(--line)}
+body:has(#app) table.tbl tbody tr:hover{background:#f7f3ec}
+body:has(#app) .modal{background:var(--surface);border-color:var(--line);border-radius:2px}
+body:has(#app) .modal-head,body:has(#app) .modal-foot{border-color:var(--line)}
+.login-page{min-height:100vh;display:grid;place-items:center;padding:40px 20px;background:#151614;position:relative;overflow:hidden}
+.login-page:before{content:'BRUNO SOUZA · BRUNO SOUZA · BRUNO SOUZA';position:absolute;left:-5%;right:-5%;bottom:6%;color:rgba(242,238,230,.05);font-size:clamp(32px,8vw,110px);font-weight:800;letter-spacing:4px;white-space:nowrap;transform:rotate(-8deg)}
+.login-card{position:relative;z-index:1;width:min(460px,100%);background:#f2eee6;border:0;border-radius:2px;padding:42px 38px 34px;box-shadow:0 25px 80px rgba(0,0,0,.30)}
+.login-card .brand{border-bottom:1px solid #d7d0c4;align-items:center}
+.login-card .brand-logo{width:106px;height:50px;object-fit:cover;border:0;border-radius:2px;background:transparent}
+.login-card .brand-txt b{color:#151614;font-size:13px;letter-spacing:1.5px}
+.login-kicker{margin:8px 0 12px;color:#89673d;font-size:10px;font-weight:700;letter-spacing:2px}
+.login-card h2{color:#151614;font-size:30px!important;line-height:1.08;letter-spacing:-.7px;font-weight:700}
+.login-card .muted,.login-card .hint{color:#76736b}
+.login-card .field label{color:#76736b;letter-spacing:1px;text-transform:uppercase}
+.login-card .input{background:#fffdfa;color:#151614;border-color:#cfc7ba;border-radius:2px;padding:13px 14px}
+.login-card .input:focus{border-color:#b78b55;box-shadow:0 0 0 3px rgba(183,139,85,.14)}
+.login-card .btn.gold{background:#151614;color:#f2eee6;border-radius:2px;padding:13px}
+.login-card hr{border-top-color:#d7d0c4!important}
+.login-card a{color:#89673d}
+@media(max-width:780px){body:has(#app) .topbar{padding:15px 16px}body:has(#app) .content{padding:18px 14px 94px}.login-card{padding:32px 24px 28px}}
 
