@@ -3,11 +3,12 @@ services:
     name: brunosouzabarbearia
     runtime: node
     region: virginia
+    plan: free
     rootDir: server
     buildCommand: npm ci
-    preDeployCommand: node src/mongo-schema.js
     startCommand: npm start
     healthCheckPath: /api/health
+    autoDeploy: true
     envVars:
       - key: NODE_ENV
         value: production

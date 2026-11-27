@@ -1,39 +1,73 @@
 # Publicação — Bruno Souza Barbearia
 
-## Estado da configuração
+## Serviço publicado
 
-O Blueprint `render.yaml` está preparado para iniciar a API com `DB_DRIVER=mongo`, instalar dependências com `npm ci`, preparar os índices MongoDB e verificar `/api/health`. Ele não executa migrações ou seeds MySQL.
+| Item | Valor |
+| --- | --- |
+| URL do site e do painel | https://bruno-souza-barbearia.onrender.com |
+| Saúde da API | https://bruno-souza-barbearia.onrender.com/api/health |
+| Serviço no Render | `srv-dc4pfs7f3r2c73c99bv0` (`bruno-souza-barbearia`) |
+| Workspace | `tea-dc26vquq1p3s738uccrg` — Caio's workspace |
+| Região / plano | virginia / free |
+| Repositório / branch | `devribeiro-caio/Bruno-souza-barbearia`, branch `main` |
+| Diretório raiz | `server` |
+| Build / start | `npm ci` / `npm start` |
+| Health check | `/api/health` |
 
-O serviço usa o driver nativo `mongodb` do Node.js. As rotas do sistema devem apontar para uma instância MongoDB acessível pelo Render. A URI é um segredo: configure-a no painel do Render e não a grave no Git, neste arquivo ou em mensagens.
+O deploy é automático: cada push na branch `main` do repositório gera um novo deploy. O serviço antigo "Brutus Cortes" (`brutus-cortes.onrender.com`) continua separado e não foi alterado.
 
-## Pré-requisitos
+## Variáveis de ambiente configuradas no Render
 
-1. Crie ou escolha uma instância MongoDB Atlas e uma database dedicada. Garanta que as regras de rede do Atlas permitam conexões vindas do Render; use uma política restrita compatível com sua configuração de rede.
-2. No Render, conecte o repositório GitHub e crie o serviço a partir do Blueprint deste repositório. O serviço usa `server/` como diretório raiz.
-3. Informe `MONGODB_URI` como Secret/Environment no Render. `MONGODB_DB`, `DB_DRIVER`, o segredo da sessão e demais opções são declarados no Blueprint; confirme os valores antes de aplicar.
-4. Configure `ALLOWED_ORIGINS` com os domínios reais do site e das interfaces que chamarão a API. Não use `*` em produção.
-5. Aguarde o deploy e confirme que `/api/health` retorna HTTP 200 e indica `mongodb: online`.
+| Variável | Origem |
+| --- | --- |
+| `NODE_ENV` | `production` |
+| `DB_DRIVER` | `mongo` |
+| `MONGODB_URI` | segredo — connection string do Atlas, só no painel do Render |
+| `MONGODB_DB` | `bruno_souza_barbearia` |
+| `TIMEZONE` | `America/Sao_Paulo` |
+| `SALON_NAME` | `BRUNO SOUZA BARBEARIA` |
+| `BRUNO_SOUZA_SESSION_SECRET` | gerado automaticamente (64 caracteres hex) |
+| `ALLOWED_ORIGINS` | `https://bruno-souza-barbearia.onrender.com` |
+
+A URI do MongoDB é segredo: ela existe apenas no painel do Render e no `server/.env` local (que está no `.gitignore`). Não grave a URI no Git, neste arquivo ou em mensagens.
+
+> `ALLOWED_ORIGINS` precisa conter a URL pública exata. Se você trocar o domínio (domínio próprio, por exemplo), atualize essa variável e refaça o deploy — senão o painel recebe erro de CORS ao enviar formulários.
 
 ## Criar o primeiro administrador
 
-O Blueprint não cria usuários com senha padrão. Depois de conectar ao MongoDB e do primeiro deploy:
+Não existe usuário padrão. A conta é criada pelo script `mongo:create-admin`, que só funciona enquanto não houver nenhum administrador:
 
-1. Defina temporariamente no painel do Render as variáveis `ADMIN_NAME`, `ADMIN_EMAIL` e `ADMIN_PASSWORD`. Use uma senha nova com pelo menos 12 caracteres.
-2. Abra o Shell do serviço e execute:
+```bash
+# dentro de server/, com as variáveis definidas:
+ADMIN_NAME="Bruno Souza"
+ADMIN_EMAIL="seu-email@exemplo.com"
+ADMIN_PASSWORD="senha-com-12-ou-mais-caracteres"
+npm run mongo:create-admin
+```
 
-   ```bash
-   npm run mongo:create-admin
-   ```
+O script cria os índices antes de inserir, valida e-mail e tamanho da senha e nunca imprime a senha. Para rodar no Render, use o Shell do serviço com essas variáveis temporárias e apague `ADMIN_PASSWORD` depois. Também funciona localmente, apontando para o mesmo banco do Atlas.
 
-3. O comando só cria a conta se ainda não houver administrador, cria índices antes de inserir e nunca imprime a senha. Remova `ADMIN_PASSWORD` (e, se desejar, as demais variáveis temporárias) das variáveis do serviço após a execução.
-4. Entre no painel com a conta criada e cadastre/valide categorias, serviços, profissionais, escalas e horários do salão; confirme também dados de contato e configurações de agendamento/Pix.
+## Primeiro acesso e configuração
 
-## Dados anteriores e catálogo
+1. Entre em https://bruno-souza-barbearia.onrender.com com a conta criada.
+2. Cadastre categorias e serviços (nome, duração, preço em centavos).
+3. Cadastre profissionais, escalas e horários de funcionamento.
+4. Revise dados de contato, regras de agendamento e chave Pix em Configurações.
+5. Confira o catálogo público em `/valores` e o agendamento em `/agendar`.
 
-O comando de migração/importação existente `db:managed:import-catalog` é específico para MySQL e **não** migra dados para MongoDB. Um MongoDB novo começa sem catálogo, agenda, usuários ou configurações operacionais. Não execute os scripts `db:seed`, `db:managed:migrate` ou `db:managed:admin` nesse serviço Mongo.
+O banco MongoDB é novo: não há catálogo, agenda nem configurações vindos da instalação MySQL anterior. A migração MySQL → MongoDB é manual (`db:managed:import-catalog` é só MySQL e não grava no Mongo).
 
-Se for necessário preservar dados da instalação antiga, faça e valide uma migração explícita para MongoDB antes de direcionar clientes ao novo serviço. Não conecte a produção a um banco vazio presumindo que os dados MySQL serão copiados automaticamente.
+## Limitações do plano gratuito
+
+- O serviço hiberna após cerca de 15 minutos sem tráfego e a primeira visita seguinte leva 30–60 segundos (cold start).
+- O `preDeployCommand` não existe no plano free; por isso os índices são garantidos na inicialização do app (`src/index.js` chama `ensureIndexes()`), e o `render.yaml` não usa mais esse campo.
+- Instâncias free têm pouca memória (512 MB) e podem ser reiniciadas pelo Render em manutenções; o estado vive no MongoDB, então nada é perdido.
+- Para o site ficar sempre ativo, o caminho é o plano pago (a partir de US$ 7/mês) ou um monitor externo gratuito (ex.: UptimeRobot) batendo em `/api/health` a cada 10–15 minutos.
+
+## Blueprint (opcional)
+
+O `render.yaml` descreve o mesmo serviço para quem preferir criar por Blueprint no painel. Ele mantém `MONGODB_URI` e `ALLOWED_ORIGINS` com `sync: false`, ou seja, o Render pede esses valores na hora de aplicar.
 
 ## Aplicativo móvel
 
-Após o Render fornecer a URL HTTPS do serviço, atualize `extra.apiBase` em `mobile/app.json` com essa URL antes de gerar/publicar o aplicativo móvel.
+Depois do deploy, atualize `extra.apiBase` em `mobile/app.json` para `https://bruno-souza-barbearia.onrender.com` antes de gerar um novo APK.
