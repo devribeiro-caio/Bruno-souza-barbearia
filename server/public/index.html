@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11100f">
+<title>Bruno Souza Barbearia</title>
+<meta name="description" content="Bruno Souza Barbearia: escolha seu serviço, veja os horários disponíveis e agende seu próximo corte online.">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/img/favicon-32.png">
+<link rel="stylesheet" href="/css/public.css">
+<style>
+.home-hero { padding:72px 0 58px; text-align:center; }
+.home-hero h1 { font-size:clamp(34px,7vw,64px); max-width:820px; margin:0 auto 16px; letter-spacing:-1.8px; line-height:1.02; }
+.home-hero h1 em { color:var(--gold2); font-style:normal; }
+.home-hero p { max-width:650px; margin:0 auto 26px; color:var(--muted); font-size:17px; }
+.home-hero .eyebrow { color:var(--gold2); letter-spacing:2.5px; font-size:11px; font-weight:700; margin-bottom:14px; }
+.home-cta { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; }
+.marquee { border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:14px 0; color:var(--muted-2); letter-spacing:2px; font-size:11px; text-align:center; overflow:hidden; white-space:nowrap; }
+.home-section { padding:54px 0 24px; }
+.section-kicker { color:var(--gold2); font-size:11px; letter-spacing:2px; font-weight:700; margin-bottom:9px; }
+.home-section h2 { font-size:clamp(26px,5vw,42px); max-width:600px; letter-spacing:-1px; }
+.service-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin-top:24px; }
+.service-card { background:var(--surface); border:1px solid var(--line); border-radius:15px; padding:18px; min-height:170px; display:flex; flex-direction:column; }
+.service-card .num { color:var(--gold2); font-size:11px; letter-spacing:1px; }
+.service-card h3 { margin:25px 0 5px; font-size:17px; }
+.service-card p { color:var(--muted); font-size:13px; flex:1; margin:0 0 12px; }
+.service-card .price { color:var(--gold2); font-size:19px; font-weight:750; }
+.flow { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:25px; }
+.flow article { border-top:1px solid var(--gold); padding-top:14px; }
+.flow b { display:block; font-size:15px; margin:8px 0 5px; }
+.flow p { color:var(--muted); font-size:13px; margin:0; }
+.home-bottom { text-align:center; padding:66px 0 56px; }
+.home-bottom h2 { max-width:580px; margin:0 auto 20px; }
+@media (max-width:680px) { .home-hero { padding:48px 0 40px; } .flow { grid-template-columns:1fr; } .phead nav { gap:6px; } }
+</style>
+</head>
+<body>
+<header class="phead wrap">
+  <div class="lg">
+    <img class="brand-logo" src="/img/logo-bruno-souza.jpeg" alt="Bruno Souza Barbearia">
+    <div><b data-bind="salon.name">BRUNO SOUZA BARBEARIA</b><small data-bind="salon.tagline">BARBEARIA · ESTILO · PRECISÃO</small></div>
+  </div>
+  <nav>
+    <a class="btn sm" href="/valores">Serviços</a>
+    <a class="btn sm gold" href="/agendar">Agendar</a>
+    <a class="btn sm" href="/entrar">Entrar</a>
+  </nav>
+</header>
+<main>
+  <section class="home-hero wrap">
+    <div class="eyebrow">BRUNO SOUZA BARBEARIA</div>
+    <h1>Seu próximo corte começa com <em>um horário.</em></h1>
+    <p>Escolha o serviço, confira o que está livre e deixe o resto com a Bruno Souza Barbearia.</p>
+    <div class="home-cta"><a class="btn gold" href="/agendar">Agendar meu corte</a><a class="btn" href="/valores">Ver os serviços</a></div>
+  </section>
+  <div class="marquee">01 &nbsp; SEU ESTILO, NO SEU TEMPO &nbsp; · &nbsp; ATENDIMENTO COM HORA MARCADA &nbsp; · &nbsp; AGENDAMENTO ONLINE &nbsp; · &nbsp; CONFIRMAÇÃO DA EQUIPE</div>
+  <section class="home-section wrap">
+    <div class="section-kicker">01 — ESCOLHA SEU CORTE</div>
+    <h2>Serviços em destaque<span style="color:var(--gold2)">.</span></h2>
+    <div class="service-grid" id="featuredServices"><div class="service-card"><span class="spin"></span><p style="margin-top:16px">Carregando serviços...</p></div></div>
+    <div style="text-align:center;margin-top:24px"><a class="btn gold" href="/agendar">Ver disponibilidade</a></div>
+  </section>
+  <section class="home-section wrap">
+    <div class="section-kicker">02 — DIRETO AO PONTO</div>
+    <h2>Do corte ao horário,<br>sem complicação.</h2>
+    <p class="muted" style="max-width:580px">Você vê a agenda como ela está. O horário fica pendente até a equipe da Bruno Souza confirmar o atendimento.</p>
+    <div class="flow">
+      <article><span class="section-kicker">01</span><b>Escolha seu horário</b><p>Veja as datas e os horários que ainda estão livres.</p></article>
+      <article><span class="section-kicker">02</span><b>Confirmação da equipe</b><p>Seu pedido fica pendente até a barbearia confirmar.</p></article>
+      <article><span class="section-kicker">03</span><b>Chegue no estilo</b><p>Detalhe seu pedido e venha pronto para a cadeira.</p></article>
+    </div>
+  </section>
+  <section class="home-bottom wrap">
+    <div class="section-kicker">NO SEU RITMO</div>
+    <h2>Uma boa escolha começa com o horário certo.</h2>
+    <div class="home-cta"><a class="btn gold" href="/agendar">Escolher data e horário</a><a class="btn" href="https://wa.me/5511934632232?text=Ol%C3%A1!%20Gostaria%20de%20falar%20com%20a%20Bruno%20Souza%20Barbearia.">Falar com a barbearia</a></div>
+  </section>
+</main>
+<footer><div class="wrap">© <span id="yr"></span> <span data-bind="salon.name">BRUNO SOUZA BARBEARIA</span> · <a href="https://wa.me/5511934632232">WhatsApp +55 (11) 93463-2232</a></div></footer>
+<script src="/js/api.js"></script>
+<script>
+(async function(){
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  try { const b=await API.get('/api/bootstrap'); document.querySelectorAll('[data-bind="salon.name"]').forEach(x=>x.textContent=b.salon.name); document.querySelectorAll('[data-bind="salon.tagline"]').forEach(x=>x.textContent=b.salon.tagline||'BARBEARIA · ESTILO · PRECISÃO');
+    const box=document.getElementById('featuredServices'); const list=(b.services||[]).slice(0,4); box.innerHTML=list.length?list.map((s,i)=>`<article class="service-card"><span class="num">0${i+1}</span><h3>${API.esc(s.name)}</h3><p>${API.esc(s.description||'Acabamento cuidadoso, no seu estilo.')}</p><div><span class="tiny muted">${API.dur(s.duration_min)}</span> <span class="price">${API.brl(s.effective_price_cents)}</span></div></article>`).join(''):'<p class="muted">Os serviços serão publicados em breve.</p>'; }
+  catch(e){ document.getElementById('featuredServices').innerHTML='<p class="muted">Confira os serviços disponíveis em <a href="/valores">Ver valores</a>.</p>'; }
+})();
+</script>
+</body>
+</html>

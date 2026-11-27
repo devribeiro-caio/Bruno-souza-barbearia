@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: brunosouzabarbearia
+    runtime: node
+    region: virginia
+    rootDir: server
+    buildCommand: npm ci
+    preDeployCommand: node src/mongo-schema.js
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_DRIVER
+        value: mongo
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB
+        value: bruno_souza_barbearia
+      - key: TIMEZONE
+        value: America/Sao_Paulo
+      - key: SALON_NAME
+        value: BRUNO SOUZA BARBEARIA
+      - key: BRUNO_SOUZA_SESSION_SECRET
+        generateValue: true
+      - key: ALLOWED_ORIGINS
+        sync: false

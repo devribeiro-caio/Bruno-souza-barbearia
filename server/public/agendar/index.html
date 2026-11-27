@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11100f">
+<title>Bruno Souza — Agende seu horário</title>
+<meta name="description" content="Agende online na barbearia Bruno Souza: corte, barba, química e combos, com o profissional e horário que você quiser.">
+<link rel="icon" href="/img/favicon-32.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/css/public.css">
+</head>
+<body>
+
+<header class="phead wrap">
+  <div class="lg">
+    <img class="brand-logo" src="/img/logo-bruno-souza.jpeg" alt="Bruno Souza Barbearia">
+    <div><b data-bind="salon.name">BRUNO SOUZA BARBEARIA</b><small data-bind="salon.tagline">Barbearia</small></div>
+  </div>
+  <nav>
+    <a class="btn sm" href="/valores">Ver valores</a>
+    <a class="btn sm gold" href="/agendar">Agendar</a>
+    <a class="btn sm" href="/painel" rel="nofollow">Área da equipe</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="wcard">
+    <div class="wsteps" id="bkSteps"></div>
+    <div id="bkBody"><div class="row" style="justify-content:center;padding:30px"><span class="spin"></span> carregando serviços...</div></div>
+    <div id="bkFoot">
+      <button class="btn" id="bkBack">Voltar</button>
+      <div class="spacer"></div>
+      <span id="bkTotal" class="muted"></span>
+      <button class="btn gold" id="bkNext">Continuar</button>
+    </div>
+  </div>
+
+  <section class="info">
+    <div><h4>Preciso saber algo?</h4><p>Chegue 5 minutos antes. Tinta e química têm duração maior — reserve o tempo cheio.</p></div>
+    <div><h4>Cancelamento</h4><p>Avisa com antecedência pelo WhatsApp. Falta sem aviso impacta a agenda do profissional.</p></div>
+    <div><h4>Onde fica</h4><p data-bind="salon.address">—</p></div>
+  </section>
+</main>
+
+<footer><div class="wrap">© <span id="yr"></span> <span data-bind="salon.name">BRUNO SOUZA BARBEARIA</span></div></footer>
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+<script src="/js/api.js"></script>
+<script src="/js/public.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+

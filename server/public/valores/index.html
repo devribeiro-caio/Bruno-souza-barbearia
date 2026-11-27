@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11100f">
+<title>Bruno Souza — Valores dos Cortes e Químicos</title>
+<meta name="description" content="Tabela de valores da barbearia Bruno Souza: cortes, barba, procedimentos químicos e combos. Agende online.">
+<link rel="icon" href="/img/favicon-32.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/css/public.css">
+</head>
+<body>
+
+<header class="phead wrap">
+  <div class="lg">
+    <img class="brand-logo" src="/img/logo-bruno-souza.jpeg" alt="Bruno Souza Barbearia">
+    <div><b data-bind="salon.name">BRUNO SOUZA BARBEARIA</b><small data-bind="salon.tagline">Barbearia</small></div>
+  </div>
+  <nav>
+    <a class="btn sm" href="/valores">Valores</a>
+    <a class="btn sm gold" href="/agendar">Agendar horário</a>
+    <a class="btn sm" href="/painel" rel="nofollow">Área da equipe</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Valores dos <em>cortes e químicos</em></h1>
+    <p>Tudo o que fazemos aqui, com preço e duração de cadeira. Sem surpresa na hora de pagar.</p>
+    <div class="range">Cortes a partir de <b data-bind="price.min">R$ 0,00</b> · química até <b data-bind="price.max">R$ 0,00</b></div>
+    <div class="cta">
+      <a class="btn gold" href="/agendar">Reservar meu horário</a>
+      <a class="btn" data-bind-href="salon.whatsappLink" href="#" data-bind="salon.phone"></a>
+    </div>
+  </section>
+
+  <div id="priceList"><div class="row" style="justify-content:center;padding:40px"><span class="spin"></span> carregando tabela de valores...</div></div>
+
+  <section class="info">
+    <div><h4>Endereço</h4><p data-bind="salon.address">—</p></div>
+    <div><h4>Contato</h4><p data-bind="salon.phone">—</p><p data-bind="salon.instagram">—</p></div>
+    <div><h4>Pagamento</h4><p>As formas de pagamento são informadas pela equipe no atendimento.</p></div>
+    <div><h4>Procedimentos químicos</h4><p>Teste de mecha obrigatório antes de coloração, alisamento ou descoloração.</p></div>
+  </section>
+</main>
+
+<footer><div class="wrap">© <span id="yr"></span> <span data-bind="salon.name">BRUNO SOUZA BARBEARIA</span> — valores sujeitos a alteração conforme comprimento e densidade do cabelo.</div></footer>
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+<script src="/js/api.js"></script>
+<script src="/js/public.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+

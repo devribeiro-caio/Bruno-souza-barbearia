@@ -1,0 +1,26 @@
+{
+  "name": "BRUNO SOUZA BARBEARIA - Barbearia",
+  "short_name": "Bruno Souza",
+  "description": "Agendamento, valores de cortes e procedimentos químicos da barbearia BRUNO SOUZA BARBEARIA.",
+  "id": "/agendar",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#11100f",
+  "theme_color": "#11100f",
+  "lang": "pt-BR",
+  "categories": ["lifestyle", "shopping"],
+  "icons": [
+    { "src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Agendar horário", "url": "/agendar", "icons": [{ "src": "/img/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Ver valores", "url": "/valores", "icons": [{ "src": "/img/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
+
+
+

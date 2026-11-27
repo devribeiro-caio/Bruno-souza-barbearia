@@ -1,0 +1,58 @@
+{
+  "expo": {
+    "name": "Bruno Souza Barbearia",
+    "slug": "bruno-souza-barbearia",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "brunosouzabarbearia",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#11100f",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#11100f"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.brunosouzabarbearia.app"
+    },
+    "android": {
+      "package": "com.brunosouzabarbearia.app",
+      "versionCode": 1,
+      "usesCleartextTraffic": true,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundImage": "./assets/icon.png",
+        "monochromeImage": "./assets/icon.png"
+      },
+      "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.ACCESS_NETWORK_STATE"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/icon.png"
+    },
+    "extra": {
+      "apiBase": "https://brunosouzabarbearia.onrender.com",
+      "salonName": "Bruno Souza",
+      "eas": {
+        "projectId": "d11ac611-9125-4740-a3b1-ff9831fc7989"
+      }
+    }
+  }
+}
+
+
+
+
+
+
+

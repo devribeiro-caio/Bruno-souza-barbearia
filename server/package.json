@@ -1,0 +1,35 @@
+{
+  "name": "bruno-souza-barbearia-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API do sistema da barbearia BRUNO SOUZA BARBEARIA - agendamento, valores de cortes e procedimentos quimicos",
+  "main": "src/index.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "db:managed:migrate": "node src/managed-migrate.js",
+    "db:managed:import-catalog": "node src/import-catalog.js",
+    "mongo:create-admin": "node src/mongo-create-admin.js",
+    "db:managed:admin": "node src/cli.js create-admin",
+    "db:create": "node src/cli.js create-database",
+    "db:migrate": "node src/cli.js migrate",
+    "db:seed": "node src/cli.js seed",
+    "db:setup": "node src/cli.js create-database && node src/cli.js migrate && node src/cli.js seed",
+    "db:reset": "node src/cli.js reset",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.4.1",
+    "jsonwebtoken": "^9.0.2",
+    "mongodb": "^6.12.0",
+    "mysql2": "^3.11.5"
+  }
+}

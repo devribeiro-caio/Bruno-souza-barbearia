@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+mobile/node_modules/
+**/.npm-cache/
+**/.npm/
+/.tools/
+
+# Environment and secrets
+**/.env
+**/.env.*
+!.env.example
+
+# Expo and native builds
+mobile/.expo/
+mobile/android/.gradle/
+mobile/android/build/
+mobile/android/app/build/
+mobile/android/app/.cxx/
+mobile/android/app/debug.keystore
+mobile/ios/build/
+mobile/dist/
+
+# Logs and generated output
+*.log
+npm-debug.log*
+outputs/*.apk
+outputs/*.aab
+outputs/
+*.tmp
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

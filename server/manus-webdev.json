@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "projectId": "wdp_654434fffb1cace1f04481c6",
+  "description": "Site da barbearia BRUNO SOUZA BARBEARIA para consulta do catálogo, agendamento online e painel central da equipe.",
+  "managedGit": {
+    "baseCommit": "c8e6b355e91b6f4c8d80db6d54870b2b9ba46843"
+  }
+}
